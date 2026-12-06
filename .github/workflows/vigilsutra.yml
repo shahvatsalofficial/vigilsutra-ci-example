@@ -1,0 +1,25 @@
+# Calls the VigilSutra reusable workflow from a second repository.
+# Pin is the commit that declares the comment, issue, and SARIF permissions.
+name: VigilSutra
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    permissions:
+      contents: read
+      security-events: write
+      pull-requests: write
+      issues: write
+    uses: shahvatsalofficial/vigilsutra/.github/workflows/reusable-vigilsutra.yml@5f48a8da9a25373390aaafdc5212c18a22a6e64a
+    with:
+      comment: false
+      upload: false
+      issue: false
+      history: false
+      fail-on: high
